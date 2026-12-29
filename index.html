@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>撮影のご予約フォーム</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#2e2a25;--sub:#6f675e;--line:#ddd7cf;--c:#2e2a25;--on:#fff;--acc:#a65f45}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:#fffefb;color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;overflow-x:clip}
+.w{max-width:600px;margin:auto;padding:0 22px}p{margin:0}.sub{color:var(--sub);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{border-bottom:1px solid var(--line);padding:16px 0}header b{font-size:18px;font-weight:700;letter-spacing:.08em}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-top:30px}
+h1{font-size:26px;line-height:1.4;font-weight:500;margin:0}#stp{font-size:15px;color:var(--sub);flex:none}
+.pg{height:2px;background:var(--line);margin:14px 0 30px}.pg i{display:block;height:2px;width:25%;background:var(--ink);transition:width .3s}
+fieldset{border:0;margin:0;padding:0}legend{float:left;width:100%;padding:0;font-size:19px;font-weight:700;line-height:1.5;margin-bottom:12px}legend+*{clear:both}
+.opts{display:grid;gap:10px}
+.o{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:14px 16px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.o b,.o strong{font-weight:500;font-size:17px}.o small{grid-column:1/-1;font-size:14px;line-height:1.6;color:var(--sub)}
+.o:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f8f4ee}.o:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.f{display:block;margin-top:20px}.f>span{display:block;font-weight:500}.f em{font-style:normal;font-weight:400;font-size:14px;color:var(--sub);margin-left:8px}
+.f input,.f select,.f textarea{width:100%;min-height:50px;margin-top:4px;padding:10px 12px;border:1px solid #a49b91;background:#fff}
+.err{color:#b3261e;font-size:15px;font-weight:500;margin-top:10px}.err:empty{display:none}
+.mh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;margin-top:10px}.mh b{font-size:18px;font-weight:500}
+.mh button{height:48px;border:0;background:none;font-size:22px;cursor:pointer}.mh button:disabled{opacity:.2}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;border-top:1px solid var(--line)}
+.cal span{font-size:14px;padding:6px 0;color:var(--sub)}
+.cal button{height:62px;border:0;background:none;font-size:17px;line-height:1.35;cursor:pointer;padding:0}.cal button i{display:block;font-style:normal;font-size:18px;line-height:1.25}.cal button i.t{font-size:12px;line-height:1.9;white-space:nowrap}
+.cal button:disabled{color:#736b62;background:#f6f4f1;cursor:default}.cal button.pt{background:none;color:#c0b9b1}.cal button.h{box-shadow:inset 0 0 0 1px var(--ink)}
+.cal button.s{background:var(--ink);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--sub);margin-top:12px}
+.sl{border-top:1px solid var(--line);margin-top:14px;padding-top:16px}.sl>b{font-weight:500}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.sg button,.oth{min-height:64px;border:1px solid var(--ink);background:#fff;font-size:17px;line-height:1.35;cursor:pointer;padding:4px 0}
+.sg i{display:block;font-style:normal;font-size:18px;line-height:1.3}.sg button:disabled{border-color:var(--line);background:#f6f4f1;color:#736b62;cursor:default}
+.sg .s,.oth.s{background:var(--ink);color:#fff}.oth{width:100%;min-height:48px;margin-top:8px;font-size:15px;border-color:var(--line)}
+.ds{list-style:none;margin:10px 0 0;padding:0}.ds li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.ds b{display:block;font-weight:500;line-height:1.4}.ds button{height:44px;border:0;background:none;font-size:20px;cursor:pointer}
+.est{background:#f8f4ee;padding:16px;margin-top:26px}.est strong{display:block;font-size:24px;font-weight:500;line-height:1.4}
+.nav{display:flex;gap:10px;margin:28px 0 18px}
+.go{display:block;flex:1;min-height:58px;border:0;background:var(--ink);color:#fff;font-size:17px;font-weight:500;cursor:pointer;text-align:center;text-decoration:none;padding:15px 20px}
+.bk{min-height:58px;padding:0 22px;border:1px solid var(--line);background:#fff;cursor:pointer}
+#done{padding-top:32px;padding-bottom:40px}.st{font-size:17px;line-height:1.8;margin-top:12px}.no{font-size:26px;font-weight:500;line-height:1.4;margin-bottom:14px}
+dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--sub);font-size:14px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+#line{background:#067a3a;margin-top:20px}.note{font-size:14px;margin-top:14px}
+.gh{display:block;width:100%;min-height:50px;margin-top:12px;border:1px solid var(--ink);background:#fff;cursor:pointer;text-align:center;color:inherit;text-decoration:none;padding:10px}
+footer{border-top:1px solid var(--line);color:var(--sub);padding:24px 0;font-size:14px;margin-top:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>NONFICTION</b></div></header>
+<main>
+<form id="form" class="w" novalidate>
+<div class="hd"><h1>撮影のご予約</h1><span id="stp" aria-live="polite">1 / 4</span></div>
+<div class="pg"><i id="pg"></i></div>
+<fieldset id="s-c"><legend tabindex="-1">撮影内容をお選びください</legend><div class="opts">
+<label class="o"><input type="radio" name="c" id="c1" value="家族写真"><b>家族写真</b><small>何気ない今を、家族みんなで</small></label>
+<label class="o"><input type="radio" name="c" id="c2" value="七五三"><b>七五三</b><small>成長の節目を、その子らしく</small></label>
+<label class="o"><input type="radio" name="c" id="c3" value="バースデー"><b>バースデー</b><small>一年に一度の大切な記念日</small></label>
+<label class="o"><input type="radio" name="c" id="c4" value="お宮参り"><b>お宮参り</b><small>家族が始まる日の記録</small></label>
+<label class="o"><input type="radio" name="c" id="c5" value="マタニティ"><b>マタニティ</b><small>会えるまでの時間も残す</small></label>
+<label class="o"><input type="radio" name="c" id="c6" value="前撮り・ウェディング"><b>ウェディング</b><small>ふたりらしい前撮りを</small></label>
+<label class="o"><input type="radio" name="c" id="c7" value="その他・相談"><b>その他・撮影相談</b><small>迷っている方もこちらから</small></label>
+</div><p class="err" id="e-c" role="alert"></p></fieldset>
+<fieldset id="s-p" hidden><legend tabindex="-1">プランをお選びください</legend><div class="opts">
+<label class="o"><input type="radio" name="p" id="p-week" value="mini plan 平日限定"><b>mini plan 平日限定</b><strong>¥12,000</strong><small>30分・50カット〜・スタジオのみ・平日5組限定</small></label>
+<label class="o"><input type="radio" name="p" id="p-mini" value="mini plan"><b>mini plan</b><strong>¥15,000</strong><small>30分・50カット〜・スタジオのみ</small></label>
+<label class="o"><input type="radio" name="p" id="p-basic" value="basic plan"><b>basic plan</b><strong>¥22,000</strong><small>60分・150カット〜</small></label>
+<label class="o"><input type="radio" name="p" id="p-story" value="story plan"><b>story plan</b><strong>¥27,000</strong><small>120分・200カット〜・スタジオとロケーション</small></label>
+<label class="o"><input type="radio" name="p" id="p-753" value="七五三 plan"><b>七五三 plan</b><strong>¥30,000〜</strong><small>90分・150カット〜・ヘアセット込み</small></label>
+<label class="o"><input type="radio" name="p" id="p-ask" value="相談して決める"><b>相談して決める</b><small>料金はLINEでご案内します</small></label>
+</div>
+<div id="hairbox" hidden><label class="f" for="hair"><span>ヘアセット</span><select id="hair"><option>あり（プランに含む）</option><option>なし（料金はLINEでご案内）</option></select></label></div>
+<div id="locbox" hidden><label class="f" for="loc"><span>撮影場所</span><select id="loc"><option>スタジオ</option><option>ロケーション（神社・公園・ご自宅など）</option></select></label></div>
+<p class="err" id="e-p" role="alert"></p></fieldset>
+<fieldset id="s-d" hidden><legend tabindex="-1">ご希望の日時</legend><p class="sub">日付を押して、時間を選んでください。第3希望まで選べます。</p>
+<input type="hidden" id="d1"><input type="hidden" id="d2"><input type="hidden" id="d3">
+<div class="mh"><button type="button" id="pv" aria-label="前の月">←</button><b id="mon" aria-live="polite"></b><button type="button" id="nx" aria-label="次の月">→</button></div>
+<div class="cal" id="cal"></div>
+<p class="key" id="key" hidden><span>○ 空きあり</span><span>△ 残りわずか</span><span>× 満席</span></p><p class="note" id="av" role="status"></p>
+<div class="sl" id="sl" hidden><b id="sd"></b><div class="sg" id="sg"></div><button type="button" class="oth" id="oth" data-t="ほかの時間を相談">ほかの時間を相談</button></div>
+<input type="hidden" id="t1"><input type="hidden" id="t2"><input type="hidden" id="t3">
+<ul class="ds" id="ds">
+<li hidden><span><span class="sub">第1希望</span><b></b></span><button type="button" data-x="1" aria-label="第1希望を取り消す">×</button></li>
+<li hidden><span><span class="sub">第2希望</span><b></b></span><button type="button" data-x="2" aria-label="第2希望を取り消す">×</button></li>
+<li hidden><span><span class="sub">第3希望</span><b></b></span><button type="button" data-x="3" aria-label="第3希望を取り消す">×</button></li>
+</ul>
+<p class="err" id="e-d1" role="alert"></p></fieldset>
+<fieldset id="s-n" hidden><legend tabindex="-1">お客様について</legend>
+<label class="f" for="name"><span>お名前（代表の方）</span><input id="name" autocomplete="name" maxlength="40"></label><p class="err" id="e-name" role="alert"></p>
+<label class="f" for="kana"><span>ふりがな</span><input id="kana" maxlength="40"></label><p class="err" id="e-kana" role="alert"></p>
+<label class="f" for="tel"><span>電話番号</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16"></label><p class="err" id="e-tel" role="alert"></p>
+<label class="f" for="num"><span>撮影する人数</span><select id="num"><option>1名</option><option>2名</option><option selected>3名</option><option>4名</option><option>5名</option><option>6名</option><option>7名以上</option></select></label>
+<label class="f" for="age"><span>お子さまの年齢<em>任意</em></span><input id="age" maxlength="40" placeholder="3歳と7か月"></label>
+<label class="f" for="memo"><span>気になること、撮りたいもの<em>任意</em></span><textarea id="memo" rows="3" maxlength="200" placeholder="人見知りです。いつものぬいぐるみと撮りたいです。"></textarea></label>
+<div class="est"><span class="sub">料金の目安（税込）</span><strong id="sum"></strong><p class="sub" id="det"></p></div>
+<p class="sub" style="margin-top:14px" id="lead">次の画面からLINEで送信できます。まずは仮予約で、スタジオからの返信で確定します。</p></fieldset>
+<p class="err" id="e-all" role="alert"></p>
+<div class="nav"><button class="bk" id="prev" type="button" hidden>戻る</button><button class="go" id="next">次へ</button></div>
+</form>
+<section id="done" class="w" hidden><h1 id="ttl"></h1>
+<p class="st" id="st" role="status"></p>
+<a class="go" id="line" target="_blank" rel="noopener">LINEを開いて送信する</a>
+<p class="sub" style="margin-top:24px">受付番号</p><p class="no" id="no"></p>
+<dl id="list"></dl>
+<p class="note" id="hint">友だち追加の画面が出たら、追加してからもう一度「LINEを開いて送信する」を押してください。うまく開かないときは、内容をコピーしてトークに貼り付けてください。</p>
+<button class="gh" id="copy" type="button">予約内容をコピー</button>
+<a class="gh" id="talk" target="_blank" rel="noopener" href="https://line.me/R/ti/p/%40267pozyr">公式LINEのトークを開く</a>
+<button class="gh" id="back" type="button">入力内容を直す</button>
+<button class="gh" id="close" type="button" hidden>トークに戻る</button>
+</section>
+</main>
+<footer><div class="w">NONFICTION PHOTO STUDIO<br>三重県松阪市本町2162 2F<br>お支払いは撮影当日に現金でお願いします。</div></footer>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+{
+/* ===== 設定：ここだけ変えれば運用できます ===== */
+const LIFF_ID='2013487127-sNArH2bv';             // LINE Developersで発行されたLIFF ID
+const CALENDAR_URL='';                           // GoogleのウェブアプリURLをここに入れる（空き状況の表示とカレンダー登録用）
+const AUTO_WORD='予約フォームを送信しました';     // LINEの自動返信（キーワード応答）と同じ文字にする
+const LINE_ID='@267pozyr';
+const CLOSED_WEEKDAYS=[2];                       // 0=日 … 2=火
+const CLOSED=[['2026-12-31','2027-01-03']];      // 休業期間 [開始, 終了]
+const SLOTS=['9:00','11:00','13:00','15:00'];    // 予約枠
+const SHORT=['p-mini','p-week'];                 // 1枠だけ使うプラン
+const SHORT_MIN=30,BLOCK=150;                    // 短いプランは30分、ほかは準備を含めて150分ふさぐ（＝次の枠も閉じる）
+const PRICE={'p-mini':15000,'p-week':12000,'p-basic':22000,'p-story':27000,'p-753':30000};
+const WEEKEND=3000,LOCATION=3000;
+/* ============================================= */
+const $=i=>document.getElementById(i),W='日月火水木金土';
+const all=['p-mini','p-week','p-basic','p-story','p-ask'];
+const PLANS={c1:all,c2:['p-753','p-ask'],c3:all,c4:['p-mini','p-basic','p-story','p-ask'],c5:all,c6:['p-ask'],c7:['p-ask']};
+const pick=n=>document.querySelector(`input[name=${n}]:checked`);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>{const d=day(s);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${W[d.getDay()]}）`};
+const off=s=>[0,6].includes(day(s).getDay());
+const yen=n=>n.toLocaleString('ja-JP')+'円';
+let no='',text='',canAuto=false,busy=false;
+// LINEのトークから開いたときだけ自動送信。それ以外は手動送信に切り替える
+const ready=(async()=>{
+  try{if(!LIFF_ID||!window.liff)return;await liff.init({liffId:LIFF_ID});canAuto=liff.isInClient();
+    if(canAuto)$('lead').textContent='「予約する」を押すと、内容がLINEに自動で届きます。まずは仮予約で、スタジオからの返信で確定します。'}
+  catch(e){console.warn('LIFF',e)}
+})();
+function mode(m){
+  $('close').hidden=m!=='sent';
+  for(const i of['line','hint','copy','talk'])$(i).hidden=m!=='manual';
+  $('back').hidden=m==='sent';$('ttl').textContent=m==='sent'?'仮予約を受け付けました':'あと少しです';
+  $('st').textContent={manual:'まだ送信されていません。下のボタンでLINEを開き、送信を押すと仮予約の受付が完了します。',
+    sent:'内容はLINEのトークに届いています。スタジオからの返信をもって、予約確定となります。'}[m];
+}
+const tmr=new Date();tmr.setDate(tmr.getDate()+1);
+const MIN=iso(tmr),MONTHS=6;
+
+// ---- 空き状況 ----
+let av=null; // {busy:[[開始,終了],...],closed:['日付',...]}  読み込めていない間は null
+async function loadAv(){
+  if(!CALENDAR_URL)return;
+  try{const x=await(await fetch(CALENDAR_URL+'?t='+Date.now())).json();if(!Array.isArray(x.busy))throw Error('形式');av=x;$('av').textContent='';prune()}
+  catch(e){console.warn('空き状況',e);$('av').textContent=NOAV}
+}
+const NOAV='空き状況を表示できませんでした。ご希望の日時を選んでいただければ、LINEでお返事します。';
+$('av').textContent=CALENDAR_URL?'空き状況を確認しています。':'空きを確認して、LINEでお返事します。';
+const need=()=>(SHORT.includes(pick('p')?.id)?SHORT_MIN:BLOCK)*6e4;
+const slotAt=(s,t)=>Date.parse(`${s}T${t.padStart(5,'0')}:00+09:00`);
+const free=(s,t)=>{if(!av)return true;const a=slotAt(s,t),b=a+need();return !av.busy.some(([x,y])=>x<b&&y>a)};
+// 選べない日は理由を返す（選べる日は空文字）
+function shut(s){
+  if(s<MIN)return'past';
+  if(CLOSED_WEEKDAYS.includes(day(s).getDay()))return'定休日';
+  if(CLOSED.some(([a,b])=>s>=a&&s<=b)||av?.closed?.includes(s))return'休業日';
+  if(pick('p')?.id==='p-week'&&off(s))return'対象外';
+  return av&&!SLOTS.some(t=>free(s,t))?'×':'';
+}
+const okPick=([s,t])=>{const x=shut(s);return !x&&(!SLOTS.includes(t)||free(s,t))};
+function dateErr(){
+  const a=getDates();
+  if(!a.length)return'ご希望の日付と時間を選んでください。';
+  return a.every(okPick)?'':'選べなくなった日時があります。選び直してください。';
+}
+// プラン変更や空き状況の更新で選べなくなった希望を外す
+function prune(){
+  const a=getDates(),k=a.filter(okPick);
+  if(k.length<a.length){setDates(k);$('e-d1').textContent='プランや空き状況に合わせて、選べない日時を外しました。もう一度お選びください。'}else refresh();
+}
+function estimate(){
+  const p=pick('p')?.id;if(!p)return null;
+  if(!PRICE[p])return{t:'LINEでご案内します',d:''};
+  if(p==='p-753'&&$('hair').selectedIndex===1)return{t:'LINEでご案内します',d:'ヘアセットなしの料金をお知らせします。'};
+  let n=PRICE[p];const a=[`${pick('p').value} ${yen(n)}`];
+  if(!$('locbox').hidden&&$('loc').selectedIndex===1){n+=LOCATION;a.push('ロケーション '+yen(LOCATION))}
+  const s=$('d1').value;
+  if(s&&off(s)){n+=WEEKEND;a.push('土日 '+yen(WEEKEND))}
+  return{t:yen(n)+(p==='p-753'?'〜':''),d:a.join(' ＋ ')+'。祝日は3,000円、松阪・伊勢・津以外への出張は交通費3,000円が加わります。'};
+}
+function refresh(){
+  const c=pick('c');
+  if(c){
+    const ok=PLANS[c.id];
+    for(const r of document.querySelectorAll('input[name=p]')){const y=ok.includes(r.id);r.closest('label').hidden=!y;if(!y)r.checked=false}
+    if(ok.length===1)$(ok[0]).checked=true;
+  }
+  paint();
+  const p=pick('p')?.id;
+  $('hairbox').hidden=p!=='p-753';
+  $('locbox').hidden=!['p-basic','p-753','p-ask'].includes(p);
+  const e=estimate();$('sum').textContent=e?(e.t==='LINEでご案内します'?'LINEでご案内':e.t):'—';$('det').textContent=e?e.d:'';
+}
+// ---- カレンダー ----
+const now=new Date(),base=new Date(tmr.getFullYear(),tmr.getMonth(),1);let mi=0;
+const mdays=k=>{const f=new Date(base.getFullYear(),base.getMonth()+k,1),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();return[f,Array.from({length:n},(_,i)=>iso(new Date(f.getFullYear(),f.getMonth(),i+1)))]};
+if(mdays(0)[1].filter(s=>!shut(s)).length<3)mi=1;
+let cur='';
+function paint(){
+  $('key').hidden=!av;
+  const[f,ds]=mdays(mi),v=getDates();
+  $('mon').textContent=`${f.getFullYear()}年${f.getMonth()+1}月`;$('pv').disabled=mi===0;$('nx').disabled=mi===MONTHS;
+  $('cal').innerHTML=[...W].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(f.getDay())+ds.map(s=>{
+    const x=shut(s),n=SLOTS.filter(t=>free(s,t)).length,m=x==='past'?'':x||(!av?'':n===SLOTS.length?'○':'△'),h=v.some(y=>y[0]===s);
+    const say={'○':'空きあり','△':'残りわずか','×':'満席','past':'受付終了'}[x||m]||x;
+    return `<button type="button" data-s="${s}" ${x?'disabled':''} class="${x==='past'?'pt':s===cur?'s':h?'h':''}" aria-pressed="${s===cur}" aria-label="${fmt(s)} ${say}">${day(s).getDate()}<i class="${m.length>1?'t':''}">${m||'&nbsp;'}</i></button>`}).join('');
+  $('sl').hidden=!cur||!!shut(cur);
+  if(!$('sl').hidden){
+    $('sd').textContent=fmt(cur).slice(5)+'の時間';
+    const has=t=>v.findIndex(y=>y[0]===cur&&y[1]===t);
+    $('sg').innerHTML=SLOTS.map(t=>{const o=free(cur,t),n=has(t);
+      return `<button type="button" data-t="${t}" ${o?'':'disabled'} class="${n<0?'':'s'}" aria-pressed="${n>=0}" aria-label="${t} ${!av?'':o?'空きあり':'満席'}">${t}<i ${n<0?'':'style="font-size:13px"'}>${n>=0?`第${n+1}希望`:!av?'&nbsp;':o?'○':'×'}</i></button>`}).join('');
+    const n=has($('oth').dataset.t);$('oth').classList.toggle('s',n>=0);$('oth').setAttribute('aria-pressed',n>=0);
+  }
+  [...$('ds').children].forEach((li,i)=>{li.hidden=!v[i];if(v[i])li.querySelector('b').textContent=fmt(v[i][0]).slice(5)+' '+v[i][1]});
+}
+function setDates(a){ // a=[[日付,時間],...]
+  for(const i of[1,2,3]){$('d'+i).value=a[i-1]?.[0]||'';$('t'+i).value=a[i-1]?.[1]||''}
+  for(const i of[1,2,3])for(const k of['d','t'])$(k+i).dispatchEvent(new Event('input',{bubbles:true}));
+  $('e-d1').textContent='';refresh();
+}
+function getDates(){return[1,2,3].filter(i=>$('d'+i).value).map(i=>[$('d'+i).value,$('t'+i).value])}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  cur=b.dataset.s;paint();$('cal').querySelector(`[data-s="${cur}"]`)?.focus({preventScroll:true});$('sl').scrollIntoView({block:'nearest'})});
+$('sl').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;
+  const a=getDates(),n=a.findIndex(x=>x[0]===cur&&x[1]===t);
+  if(n>=0)a.splice(n,1);else if(a.length<3)a.push([cur,t]);else{$('e-d1').textContent='第3希望まで選択済みです。変えるときは、下の一覧の×で取り消してください。';return}
+  setDates(a);$('sl').querySelector(`[data-t="${t}"]`)?.focus({preventScroll:true})});
+$('ds').addEventListener('click',e=>{const x=e.target.dataset.x;if(x){const a=getDates();a.splice(x-1,1);setDates(a)}});
+$('pv').addEventListener('click',()=>{mi--;paint()});$('nx').addEventListener('click',()=>{mi++;paint()});
+
+$('form').addEventListener('change',e=>{
+  if(e.target.matches('[type=radio]')){refresh();prune()}
+  if(e.target.matches('select,[type=hidden]'))refresh();
+  if(e.target.name)$('e-'+e.target.name).textContent='';
+});
+$('form').addEventListener('input',e=>{$('e-all').textContent='';const x=$('e-'+e.target.id);if(x&&e.target.type!=='hidden')x.textContent=''});
+
+const STEPS=['s-c','s-p','s-d','s-n'];let step=0;
+function go(n){
+  step=n;STEPS.forEach((x,i)=>$(x).hidden=i!==n);
+  $('stp').textContent=`${n+1} / 4`;$('pg').style.width=(n+1)*25+'%';$('prev').hidden=n===0;
+  $('next').textContent=n===3?'予約する':'次へ';$('e-all').textContent='';
+  scrollTo(0,0);$(STEPS[n]).querySelector('legend').focus({preventScroll:true});
+}
+function check(){
+  const v=i=>$(i).value.trim();
+  const E=[()=>({c:pick('c')?'':'撮影内容を選んでください。'}),()=>({p:pick('p')?'':'プランを選んでください。'}),
+    ()=>({d1:dateErr()}),
+    ()=>({name:v('name')?'':'お名前を入力してください。',kana:v('kana')?'':'ふりがなを入力してください。',
+      tel:/^0\d{9,10}$/.test(v('tel').normalize('NFKC').replace(/[^\d]/g,''))?'':'電話番号を0から始まる10〜11桁で入力してください。'})][step]();
+  let first=null;
+  for(const k in E){$('e-'+k).textContent=E[k];if(E[k]&&!first)first=k}
+  if(first){const t=step<2?$(STEPS[step]).querySelector('label:not([hidden]) input'):step===2?((cur&&!$('sl').hidden&&$('sl').querySelector('button:not(:disabled)'))||$('cal').querySelector('button:not(:disabled)')||$('nx')):$(first);
+    t.focus({preventScroll:true});$('e-'+first).scrollIntoView({block:'center'})}
+  return !first;
+}
+$('prev').addEventListener('click',()=>go(step-1));
+// Googleカレンダーに仮予定を入れる。失敗しても予約内容はLINEに届いている
+function addCalendar(){
+  if(!CALENDAR_URL)return;
+  const g=i=>$(i).value.trim();
+  const body={idToken:liff.getIDToken(),no,name:g('name'),tel:g('tel'),content:pick('c').value,plan:pick('p').value,date:g('d1'),time:g('t1'),text};
+  fetch(CALENDAR_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(body)}).catch(e=>console.warn('calendar',e));
+}
+function rows(){
+  const v=i=>$(i).value.trim(),e=estimate(),r=[['お名前',`${v('name')}（${v('kana')}）`],['電話番号',v('tel')],['撮影内容',pick('c').value],['プラン',pick('p').value]];
+  if(!$('hairbox').hidden)r.push(['ヘアセット',v('hair').slice(0,2)]);
+  r.push(['撮影場所',$('locbox').hidden?(pick('p').id==='p-story'?'スタジオとロケーション':'スタジオ'):v('loc')]);
+  for(const i of[1,2,3])if(v('d'+i))r.push([`第${i}希望`,`${fmt(v('d'+i))} ${v('t'+i)}`]);
+  r.push(['人数',v('num')]);
+  if(v('age'))r.push(['お子さま',v('age')]);
+  if(v('memo'))r.push(['ご要望',v('memo')]);
+  r.push(['料金の目安',e.t]);return r;
+}
+function show(done){$('form').hidden=done;$('done').hidden=!done;document.body.classList.toggle('d',done);scrollTo(0,0)}
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy||!check())return;
+  if(step<3){go(step+1);if(step===2)loadAv();return}
+  busy=true;$('next').disabled=true;$('next').textContent='送信しています';
+  await Promise.race([ready,new Promise(r=>setTimeout(r,4000))]);
+  if(!no){const n=new Date(),A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    no='NF'+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0')+'-'+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>A[b%A.length]).join('')}
+  const r=rows();$('no').textContent=no;$('list').textContent='';
+  for(const[k,x]of r){const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=x;d.append(a,b);$('list').append(d)}
+  text=`【仮予約】${no}\n`+r.map(([k,x])=>`${k}：${x}`).join('\n')+'\n\n※仮予約です。スタジオからの返信で予約確定となります。';
+  $('line').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodeURIComponent(text)}`;
+  let failed=false;
+  if(canAuto){try{await liff.sendMessages([{type:'text',text},{type:'text',text:AUTO_WORD}]);addCalendar()}catch(err){console.warn('LIFF',err);failed=true}}
+  show(true);mode(canAuto&&!failed?'sent':'manual');
+  if(failed)$('st').textContent='自動で送信できませんでした。お手数ですが、下のボタンでLINEを開いて送信してください。';
+  busy=false;$('next').disabled=false;$('next').textContent='予約する';
+});
+$('line').addEventListener('click',()=>{$('st').textContent='LINEのトークで「送信」を押しましたか？送信すると仮予約の受付が完了します。スタジオからの返信で予約確定です。'});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(text);$('copy').textContent='コピーしました。LINEに貼り付けて送信してください'}
+  catch{$('copy').textContent='コピーできませんでした。上の内容を長押しで選択してください'}
+  setTimeout(()=>{$('copy').textContent='予約内容をコピー'},5000);
+});
+$('close').addEventListener('click',()=>liff.closeWindow());
+$('back').addEventListener('click',()=>{show(false);go(3)});
+refresh();
+loadAv();
+}
+</script>
+</body>
+</html>
